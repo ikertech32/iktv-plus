@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IKTV+ | Tu televisión</title>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <div id="loginScreen" class="login-screen">
+    <div class="login-box">
+      <h1>IKTV<span>+</span></h1>
+      <p>Tu televisión personal.</p>
+
+      <input id="email" type="email" placeholder="Correo electrónico">
+      <input id="password" type="password" placeholder="Contraseña">
+
+      <button onclick="login()">Entrar</button>
+
+      <p id="loginMessage"></p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+
+    <header class="navbar">
+      <div class="brand">IKTV<span>+</span></div>
+
+      <nav>
+        <a href="#" data-filter="Todo" class="active">Inicio</a>
+        <a href="#" data-filter="Películas">Cine</a>
+        <a href="#" data-filter="Series">Series</a>
+        <a href="#" data-filter="Deportes">Deportes</a>
+        <a href="#" data-filter="TV">Televisión</a>
+        <a href="#" data-filter="Documentales">Documentales</a>
+      </nav>
+
+      <div class="nav-right">
+        <input id="search" type="search" placeholder="Buscar...">
+        <button class="logout" onclick="logout()">Salir</button>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="hero-content">
+          <span class="tag">TU PLATAFORMA PERSONAL</span>
+
+          <h1>Todo el entretenimiento.<br>En un solo lugar.</h1>
+
+          <p>
+            Cine, series, televisión, deportes
+            y mucho más.
+          </p>
+
+          <button onclick="showCatalog()">Explorar catálogo</button>
+        </div>
+      </section>
+
+      <section class="quick-menu">
+        <button onclick="filterMedia('Películas')">🎬 Cine</button>
+        <button onclick="filterMedia('Series')">📺 Series</button>
+        <button onclick="filterMedia('Deportes')">⚽ Deportes</button>
+        <button onclick="filterMedia('TV')">📡 Televisión</button>
+        <button onclick="filterMedia('Documentales')">🌍 Documentales</button>
+      </section>
+
+      <section class="catalog" id="catalog">
+        <div class="section-heading">
+          <h2 id="sectionTitle">Todo el catálogo</h2>
+          <button onclick="openAdd()">+ Añadir contenido</button>
+        </div>
+
+        <div id="mediaGrid" class="media-grid">
+          <p>Cargando catálogo...</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="brand">IKTV<span>+</span></div>
+      <p>Tu televisión. Tu espacio. Tu entretenimiento.</p>
+      <p>© 2026 IKTV+</p>
+    </footer>
+
+  </div>
+
+  <!-- ADD MEDIA -->
+
+  <div id="addModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close" onclick="closeAdd()">×</button>
+
+      <h2>Añadir contenido</h2>
+
+      <form id="addForm">
+
+        <input id="mediaTitle" placeholder="Título" required>
+
+        <select id="mediaCategory">
+          <option>Películas</option>
+          <option>Series</option>
+          <option>Deportes</option>
+          <option>TV</option>
+          <option>Documentales</option>
+        </select>
+
+        <textarea id="mediaDescription"
+          placeholder="Descripción"></textarea>
+
+        <input id="mediaPoster"
+          type="url" placeholder="URL de la portada">
+
+        <label>Enlace de reproducción autorizado</label>
+        <input id="mediaURL" type="url"
+          placeholder="https://...">
+
+        <label>O subir un vídeo propio (máximo 50 MB)</label>
+        <input id="mediaFile" type="file" accept="video/mp4,video/webm">
+
+        <button type="submit">Guardar contenido</button>
+
+        <p id="addMessage"></p>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAYER -->
+
+  <div id="playerModal" class="modal hidden">
+    <div class="player-content">
+      <button class="close" onclick="closePlayer()">×</button>
+      <h2 id="playerTitle"></h2>
+      <video id="videoPlayer" controls playsinline></video>
+      <p id="playerDescription"></p>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
