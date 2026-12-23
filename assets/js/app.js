@@ -1,3 +1,8 @@
+const sbClient = window.sbClient;
+
+if (!sbClient) {
+    throw new Error("IKTV+: Supabase no está inicializado.");
+}
 
 let currentUser = null;
 let allMedia = [];
