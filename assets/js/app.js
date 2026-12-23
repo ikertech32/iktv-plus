@@ -7,34 +7,52 @@ const BUCKET = "iktv-media";
 
 const $ = id => document.getElementById(id);
 
-// LOGIN
 
 async function login() {
   const email = $("email").value.trim();
   const password = $("password").value;
+  const message = $("loginMessage");
 
-  $("loginMessage").textContent = "Comprobando acceso...";
-
-  const { data, error } = await sbClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    $("loginMessage").textContent = "No se pudo iniciar sesión.";
+  if (!email || !password) {
+    message.textContent = "Introduce tus datos.";
     return;
   }
 
-  currentUser = data.user;
-  await startApp();
+  message.textContent = "Conectando...";
+
+  const timeout = new Promise((_, reject) => {
+    setTimeout(() => reject(new Error(
+      "Tiempo de espera agotado. Comprueba Supabase."
+    )), 12000);
+  });
+
+  try {
+    const request = sbClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    const { data, error } = await Promise.race([
+      request,
+      timeout
+    ]);
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    currentUser = data.user;
+    message.textContent = "Acceso correcto.";
+
+    await startApp();
+
+  } catch (error) {
+    message.textContent = error.message;
+    console.error("IKTV+ LOGIN:", error);
+  }
 }
 
-async function logout() {
-  await sbClient.auth.signOut();
-  currentUser = null;
-  $("app").classList.add("hidden");
-  $("loginScreen").classList.remove("hidden");
-}
 
 // INITIALIZATION
 
